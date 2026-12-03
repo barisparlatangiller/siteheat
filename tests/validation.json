@@ -1,0 +1,33 @@
+{
+ "hour": "2026-06-27 16:00 CEST",
+ "reference": "SOLWEIG 1 m pilot",
+ "results": {
+  "Römerberg / Paulsplatz": {
+   "cells": 14873,
+   "pearson_r": 0.857,
+   "bias_screen_minus_solweig": -0.8,
+   "mae": 3.85,
+   "sun_shade_agreement": 0.923,
+   "grid": "222x216 @ 2 m",
+   "runtime_ms_one_hour": 269
+  },
+  "Hauptwache / Rossmarkt": {
+   "cells": 14090,
+   "pearson_r": 0.864,
+   "bias_screen_minus_solweig": -0.25,
+   "mae": 4.05,
+   "sun_shade_agreement": 0.918,
+   "grid": "240x200 @ 2 m",
+   "runtime_ms_one_hour": 198
+  },
+  "Konstablerwache": {
+   "cells": 9695,
+   "pearson_r": 0.879,
+   "bias_screen_minus_solweig": 0.19,
+   "mae": 3.52,
+   "sun_shade_agreement": 0.933,
+   "grid": "204x200 @ 2 m",
+   "runtime_ms_one_hour": 136
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "siteheat",
+  "private": true,
+  "description": "SiteHeat - outdoor heat stress screening for any site in Germany",
+  "scripts": {
+    "validate": "node tests/validate_screen.js",
+    "test": "node tests/engine.test.js",
+    "serve": "python3 -m http.server -d docs 8000"
+  },
+  "devDependencies": { "pngjs": "^7.0.0" }
+}

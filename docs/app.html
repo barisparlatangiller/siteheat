@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiteHeat · How hot does your site really feel?</title>
+<meta name="description" content="Draw any site in Germany. See felt temperature hour by hour on satellite imagery, find the hotspots, test trees and shade, and download PDF, GeoPackage, Shapefile, GeoTIFF or DXF.">
+<meta property="og:title" content="SiteHeat · Heat stress for any site in Germany">
+<meta property="og:description" content="Felt temperature hour by hour, hotspots, summer exposure and interventions, for any site in Germany.">
+<meta property="og:image" content="assets/og.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts/inter.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><span class="dot"></span>SiteHeat</a>
+  <span class="pill">Beta · Germany</span>
+  <nav>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#validation">Validation</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a class="cta" href="index.html#contact">Talk to us</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <div id="map"></div>
+
+  <div class="search glass">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search a square, street or address in Germany" autocomplete="off" aria-label="Search">
+      <span class="sep"></span>
+      <button class="tool" id="b-rect" title="Draw a rectangle (R)" aria-label="Draw rectangle"><svg viewBox="0 0 20 20"><rect x="3.5" y="5" width="13" height="10" rx="1.5"/></svg></button>
+      <button class="tool" id="b-poly" title="Draw a polygon (P)" aria-label="Draw polygon"><svg viewBox="0 0 20 20"><path d="M4 7.5 10 3.5l6 4-2.2 8.5H6.2z"/></svg></button>
+    </div>
+    <ul id="q-results" hidden></ul>
+  </div>
+  <div class="drawhint glass" id="draw-hint" hidden></div>
+
+  <div class="mapbar glass" id="mapbar" hidden>
+    <div class="seg" id="seg-layer" role="tablist">
+      <button data-l="utci" class="on" title="Universal Thermal Climate Index: how hot it feels to people">Felt temp.</button>
+      <button data-l="tmrt" title="Mean radiant temperature: sun plus hot surfaces">Radiant</button>
+      <button data-l="h38" title="Hours with very strong heat stress (UTCI ≥ 38 °C) on the hottest day, 10–19 h">Hours ≥ 38°</button>
+      <button data-l="summer" title="Hours with strong heat stress (UTCI ≥ 32 °C) over the whole summer 2026">Summer</button>
+      <button data-l="sun" title="Hours of direct sun, 10–19 h">Sun</button>
+    </div>
+    <div class="time" id="time-box">
+      <button class="play" id="b-play" title="Play the day (space)" aria-label="Play">▶</button>
+      <input type="range" id="hour" min="0" max="23" step="1" value="16" aria-label="Hour of day">
+      <output id="hour-out">16:00</output>
+    </div>
+    <label class="opac" title="Overlay opacity"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="fill"/></svg><input type="range" id="opacity" min="20" max="100" value="78" aria-label="Opacity"></label>
+  </div>
+
+  <div class="legend glass" id="legend" hidden></div>
+  <div class="maptools">
+    <button class="glass" id="bm-toggle" title="Switch basemap">Map</button>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="progress glass" id="progress" hidden>
+    <div class="ptitle" id="p-title">Analysing your site</div>
+    <ol id="p-steps"></ol>
+    <div class="pbar"><i id="p-bar"></i></div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <section id="empty">
+      <h1>How hot does it <em>really</em> feel?</h1>
+      <p class="lead">Pick any square, street or schoolyard in Germany. In about a minute you see how hot it feels to people, hour by hour, where the hotspots are, and what trees or shade would change.</p>
+      <ol class="how">
+        <li><b>Search or draw</b><span>Use the search bar or draw a rectangle or polygon on the map.</span></li>
+        <li><b>Read the result</b><span>Felt temperature on satellite imagery, a heat grade, hotspots and the whole summer.</span></li>
+        <li><b>Test &amp; download</b><span>Add trees, shade or green ground, then download a PDF, GIS or CAD files.</span></li>
+      </ol>
+      <p class="sub">Try an example</p>
+      <div class="chips" id="examples"></div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="head">
+        <div class="ring" id="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" class="bg"/><circle cx="32" cy="32" r="28" class="fg" id="ring-fg"/></svg><b id="ring-g">–</b><small>heat grade</small></div>
+        <div class="title">
+          <h2 id="site-name">Site</h2>
+          <p id="site-meta"></p>
+          <div class="engine" id="engine"></div>
+        </div>
+        <button class="icon" id="b-clear" title="New site" aria-label="New site">✕</button>
+      </div>
+      <div class="summary" id="summary"></div>
+
+      <nav class="tabs" id="tabs">
+        <button data-t="overview" class="on">Overview</button>
+        <button data-t="hot">Hotspots <i id="hot-n"></i></button>
+        <button data-t="summer">Summer</button>
+        <button data-t="scen">Scenarios</button>
+        <button data-t="export">Export</button>
+      </nav>
+
+      <div class="tab" id="t-overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="card">
+          <div class="card-h"><b>Felt temperature through the day</b><span>site average</span></div>
+          <canvas id="curve" width="680" height="300"></canvas>
+          <p class="caption"><i class="sw base"></i>today <i class="sw scen"></i>with interventions · bands show heat-stress classes</p>
+        </div>
+        <label class="field" id="day-field" hidden>Weather day
+          <select id="sel-day"></select>
+        </label>
+        <p class="meta" id="day-meta"></p>
+      </div>
+
+      <div class="tab" id="t-hot" hidden>
+        <p class="sub">The places on this site that get hottest for longest, ranked by size and severity. Click one to fly there.</p>
+        <div id="hot-list"></div>
+      </div>
+
+      <div class="tab" id="t-summer" hidden>
+        <div class="kpis three" id="summer-kpis"></div>
+        <div class="card">
+          <div class="card-h"><b>Every day of summer 2026</b><span>peak felt temperature on site</span></div>
+          <canvas id="season" width="680" height="260"></canvas>
+          <p class="caption">Bars: site-average peak felt temperature per day (10–19 h). Line: air temperature. Click a hot day to analyse it.</p>
+        </div>
+        <div class="kpis three" id="climate-kpis"></div>
+        <p class="sub" id="summer-note"></p>
+      </div>
+
+      <div class="tab" id="t-scen" hidden>
+        <label class="slider"><span><i class="dotc tree"></i>New trees <b id="v-tree">0 %</b></span>
+          <input type="range" id="r-tree" min="0" max="60" value="0"></label>
+        <label class="slider"><span><i class="dotc sail"></i>Shade sails &amp; canopies <b id="v-sail">0 %</b></span>
+          <input type="range" id="r-sail" min="0" max="60" value="0"></label>
+        <label class="slider"><span><i class="dotc unseal"></i>Unseal &amp; green the ground <b id="v-unseal">0 %</b></span>
+          <input type="range" id="r-unseal" min="0" max="60" value="0"></label>
+        <p class="sub">Share of the site's open ground (not under existing trees).</p>
+        <div class="seg small" id="seg-place">
+          <button data-p="hot" class="on">Hottest spots first</button>
+          <button data-p="even">Spread evenly</button>
+        </div>
+        <div class="presets">
+          <button class="chip" data-pre="15,0,10">Light greening</button>
+          <button class="chip" data-pre="30,10,15">Cool square</button>
+          <button class="chip" data-pre="0,40,0">Shade only</button>
+          <button class="chip" data-pre="0,0,0">Reset</button>
+        </div>
+        <label class="check"><input type="checkbox" id="c-showscen" checked> Show on the map</label>
+        <div class="delta" id="delta"></div>
+      </div>
+
+      <div class="tab" id="t-export" hidden>
+        <div class="dl" id="dl">
+          <button data-x="pdf"><b>PDF report</b><span>Map, heat grade, indicators, hotspots and your interventions.</span><i>.pdf</i></button>
+          <button data-x="gpkg"><b>GIS package</b><span>GeoPackage + Shapefiles (site, heat zones, hotspots, new trees, shade) and GeoTIFF rasters. EPSG:25832.</span><i>.zip</i></button>
+          <button data-x="dxf"><b>CAD drawing</b><span>Layered DXF for AutoCAD, Rhino, Vectorworks: site, heat-stress zones, hotspots, tree crowns, shade sails.</span><i>.dxf</i></button>
+          <button data-x="tif"><b>Hourly raster stack</b><span>24-band GeoTIFF of felt temperature for the whole day, for QGIS or ArcGIS.</span><i>.tif</i></button>
+          <button data-x="json"><b>GeoJSON</b><span>Site outline with all indicators, for web maps and dashboards.</span><i>.geojson</i></button>
+          <button data-x="link"><b>Share link</b><span>Anyone with the link sees this site and result.</span><i>copy</i></button>
+        </div>
+        <div class="upsell">
+          <b>Need planning-grade results?</b>
+          <p>A Precision run uses 1 m LiDAR, full SOLWEIG physics, your design variants and a reference heatwave. Report in 5 working days.</p>
+          <a class="btn primary small" id="x-precision" href="#">Request a Precision run</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="fine" id="fine">
+      SiteHeat gives a fast estimate from open data and is validated against a 1 m SOLWEIG simulation. It is not a field measurement.
+      <a href="https://github.com/barisparlatangiller/siteheat/blob/main/METHOD.md" target="_blank" rel="noopener">Method &amp; limitations</a>
+    </footer>
+  </aside>
+</main>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/proj4.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/utci.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/zip.js"></script>
+<script src="assets/export.js"></script>
+<script src="assets/insights.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

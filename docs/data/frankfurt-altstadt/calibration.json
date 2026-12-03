@@ -1,0 +1,232 @@
+{
+ "day": "2026-06-27",
+ "timezone": "CET (UTC+1); add 1 h for local summer time (CEST)",
+ "day_hours_cet": [
+  9,
+  18
+ ],
+ "hours": {
+  "0": {
+   "tree_shade_tmrt": 24.07,
+   "utci_per_tmrt": 0.2728,
+   "utci_fit_r2": 0.953,
+   "sun_threshold": null,
+   "sun_tmrt": 22.8,
+   "bldg_shade_tmrt": 22.8,
+   "sun_share": 0.0
+  },
+  "1": {
+   "tree_shade_tmrt": 23.05,
+   "utci_per_tmrt": 0.259,
+   "utci_fit_r2": 0.949,
+   "sun_threshold": null,
+   "sun_tmrt": 22.03,
+   "bldg_shade_tmrt": 22.03,
+   "sun_share": 0.0
+  },
+  "2": {
+   "tree_shade_tmrt": 21.77,
+   "utci_per_tmrt": 0.2679,
+   "utci_fit_r2": 0.951,
+   "sun_threshold": null,
+   "sun_tmrt": 20.49,
+   "bldg_shade_tmrt": 20.49,
+   "sun_share": 0.0
+  },
+  "3": {
+   "tree_shade_tmrt": 20.75,
+   "utci_per_tmrt": 0.2913,
+   "utci_fit_r2": 0.955,
+   "sun_threshold": null,
+   "sun_tmrt": 19.72,
+   "bldg_shade_tmrt": 19.72,
+   "sun_share": 0.0
+  },
+  "4": {
+   "tree_shade_tmrt": 21.0,
+   "utci_per_tmrt": 0.2676,
+   "utci_fit_r2": 0.95,
+   "sun_threshold": null,
+   "sun_tmrt": 19.98,
+   "bldg_shade_tmrt": 19.98,
+   "sun_share": 0.0
+  },
+  "5": {
+   "tree_shade_tmrt": 19.47,
+   "utci_per_tmrt": 0.2924,
+   "utci_fit_r2": 0.965,
+   "sun_threshold": null,
+   "sun_tmrt": 19.21,
+   "bldg_shade_tmrt": 19.21,
+   "sun_share": 0.0
+  },
+  "6": {
+   "tree_shade_tmrt": 20.75,
+   "utci_per_tmrt": 0.2863,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 25.33,
+   "sun_tmrt": 33.03,
+   "bldg_shade_tmrt": 21.26,
+   "sun_share": 0.35
+  },
+  "7": {
+   "tree_shade_tmrt": 25.87,
+   "utci_per_tmrt": 0.2612,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 34.04,
+   "sun_tmrt": 43.52,
+   "bldg_shade_tmrt": 26.63,
+   "sun_share": 0.494
+  },
+  "8": {
+   "tree_shade_tmrt": 29.7,
+   "utci_per_tmrt": 0.2546,
+   "utci_fit_r2": 1.0,
+   "sun_threshold": 38.91,
+   "sun_tmrt": 51.2,
+   "bldg_shade_tmrt": 30.22,
+   "sun_share": 0.593
+  },
+  "9": {
+   "tree_shade_tmrt": 32.78,
+   "utci_per_tmrt": 0.2519,
+   "utci_fit_r2": 1.0,
+   "sun_threshold": 44.81,
+   "sun_tmrt": 58.37,
+   "bldg_shade_tmrt": 33.03,
+   "sun_share": 0.66
+  },
+  "10": {
+   "tree_shade_tmrt": 37.38,
+   "utci_per_tmrt": 0.2484,
+   "utci_fit_r2": 1.0,
+   "sun_threshold": 49.86,
+   "sun_tmrt": 64.0,
+   "bldg_shade_tmrt": 37.13,
+   "sun_share": 0.713
+  },
+  "11": {
+   "tree_shade_tmrt": 40.2,
+   "utci_per_tmrt": 0.2423,
+   "utci_fit_r2": 1.0,
+   "sun_threshold": 52.15,
+   "sun_tmrt": 65.79,
+   "bldg_shade_tmrt": 39.69,
+   "sun_share": 0.765
+  },
+  "12": {
+   "tree_shade_tmrt": 43.01,
+   "utci_per_tmrt": 0.2334,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 54.52,
+   "sun_tmrt": 67.58,
+   "bldg_shade_tmrt": 42.5,
+   "sun_share": 0.815
+  },
+  "13": {
+   "tree_shade_tmrt": 44.55,
+   "utci_per_tmrt": 0.2293,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 58.1,
+   "sun_tmrt": 68.86,
+   "bldg_shade_tmrt": 45.57,
+   "sun_share": 0.778
+  },
+  "14": {
+   "tree_shade_tmrt": 45.57,
+   "utci_per_tmrt": 0.23,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 59.58,
+   "sun_tmrt": 70.65,
+   "bldg_shade_tmrt": 46.85,
+   "sun_share": 0.755
+  },
+  "15": {
+   "tree_shade_tmrt": 45.83,
+   "utci_per_tmrt": 0.2265,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 58.32,
+   "sun_tmrt": 71.93,
+   "bldg_shade_tmrt": 45.83,
+   "sun_share": 0.781
+  },
+  "16": {
+   "tree_shade_tmrt": 45.06,
+   "utci_per_tmrt": 0.2273,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 58.17,
+   "sun_tmrt": 72.44,
+   "bldg_shade_tmrt": 45.06,
+   "sun_share": 0.736
+  },
+  "17": {
+   "tree_shade_tmrt": 44.04,
+   "utci_per_tmrt": 0.2264,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 57.12,
+   "sun_tmrt": 71.67,
+   "bldg_shade_tmrt": 44.04,
+   "sun_share": 0.678
+  },
+  "18": {
+   "tree_shade_tmrt": 41.22,
+   "utci_per_tmrt": 0.2238,
+   "utci_fit_r2": 1.0,
+   "sun_threshold": 53.78,
+   "sun_tmrt": 67.58,
+   "bldg_shade_tmrt": 41.22,
+   "sun_share": 0.588
+  },
+  "19": {
+   "tree_shade_tmrt": 38.41,
+   "utci_per_tmrt": 0.2216,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 49.38,
+   "sun_tmrt": 60.93,
+   "bldg_shade_tmrt": 38.66,
+   "sun_share": 0.466
+  },
+  "20": {
+   "tree_shade_tmrt": 35.85,
+   "utci_per_tmrt": 0.2135,
+   "utci_fit_r2": 0.999,
+   "sun_threshold": 43.02,
+   "sun_tmrt": 51.71,
+   "bldg_shade_tmrt": 35.59,
+   "sun_share": 0.319
+  },
+  "21": {
+   "tree_shade_tmrt": 32.01,
+   "utci_per_tmrt": 0.2239,
+   "utci_fit_r2": 0.989,
+   "sun_threshold": 35.08,
+   "sun_tmrt": 38.66,
+   "bldg_shade_tmrt": 31.75,
+   "sun_share": 0.074
+  },
+  "22": {
+   "tree_shade_tmrt": 28.17,
+   "utci_per_tmrt": 0.2496,
+   "utci_fit_r2": 0.95,
+   "sun_threshold": null,
+   "sun_tmrt": 26.89,
+   "bldg_shade_tmrt": 26.89,
+   "sun_share": 0.0
+  },
+  "23": {
+   "tree_shade_tmrt": 26.38,
+   "utci_per_tmrt": 0.2526,
+   "utci_fit_r2": 0.959,
+   "sun_threshold": null,
+   "sun_tmrt": 24.59,
+   "bldg_shade_tmrt": 24.59,
+   "sun_share": 0.0
+  }
+ },
+ "assumptions": {
+  "sail_extra_tmrt": 3.0,
+  "unseal_sun_tmrt": -1.5,
+  "unseal_shade_tmrt": -0.5,
+  "note": "Shade sails: building-shade Tmrt + 3 K (warm underside, no evapotranspiration). Unsealing: literature-based Tmrt change for paving to vegetated ground; air-temperature cooling is NOT included. Trees: existing-canopy Tmrt from the SOLWEIG run."
+ }
+}

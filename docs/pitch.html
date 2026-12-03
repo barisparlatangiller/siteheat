@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteHeat · Pitch</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="vendor/fonts/inter.css">
+<style>
+  :root { --ink: #111; --ink-2: #4a4a4f; --ink-3: #8a8a90; --heat: #ff5a1f; --heat-2: #ffb340; --cool: #1f8a70; --line: #e5e5ea; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1b1b1d; font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide { position: absolute; width: 1280px; height: 720px; background: #fbfbfd; color: var(--ink); padding: 64px 76px; display: none; flex-direction: column; transform-origin: center; overflow: hidden; }
+  .slide.on { display: flex; }
+  .slide.dark { background: #111; color: #f5f5f7; }
+  h1 { font-size: 76px; line-height: 1; letter-spacing: -.045em; margin: 0 0 20px; }
+  h2 { font-size: 46px; line-height: 1.08; letter-spacing: -.035em; margin: 0 0 30px; }
+  em { font-style: normal; background: linear-gradient(90deg, var(--heat), var(--heat-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p, li { font-size: 22px; line-height: 1.45; color: var(--ink-2); } .dark p, .dark li { color: #c8c8ce; }
+  .kicker { color: var(--heat); font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; } .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; } .dark .card { background: #1f1f22; border-color: #2c2c30; }
+  .card b.big { display: block; font-size: 52px; letter-spacing: -.04em; margin-bottom: 8px; } .card p { font-size: 18px; margin: 0; }
+  .heat { color: var(--heat); } .cool { color: var(--cool); }
+  img.shot { width: 100%; border-radius: 20px; box-shadow: 0 20px 60px #00000040; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; } th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); } th { color: var(--ink-3); font-weight: 600; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-3); }
+  .dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--heat-2), var(--heat)); vertical-align: -2px; margin-right: 8px; }
+  ul { margin: 0; padding-left: 26px; } li { margin-bottom: 8px; }
+  .nav { position: fixed; bottom: 14px; right: 18px; color: #8a8a90; font: 500 13px Inter, sans-serif; z-index: 2; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; height: auto; } .deck { position: static; display: block; } .nav { display: none; }
+    .slide { position: relative; display: flex !important; transform: none !important; page-break-after: always; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide dark">
+  <div style="margin-top:auto"><div class="kicker"><span class="dot"></span>SiteHeat</div>
+  <h1>How hot does your site <em>really</em> feel?</h1>
+  <p style="max-width:860px">Hour-by-hour felt temperature, hotspots and interventions for any site in Germany. In about a minute, in the browser.</p></div>
+  <div class="foot" style="margin-top:60px"><span>Barış Parlatangiller · Frankfurt am Main</span><span>December 2026</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Problem</div>
+  <h2>Cities must plan for heat, but cannot see it where people are.</h2>
+  <div class="grid3">
+    <div class="card"><b class="big heat">metres</b><p>Felt temperature on a square can differ by 10 °C or more between sun and shade a few metres apart.</p></div>
+    <div class="card"><b class="big heat">weeks</b><p>Microclimate studies (ENVI-met, PALM-4U, SOLWEIG) need experts, data preparation and weeks per site.</p></div>
+    <div class="card"><b class="big heat">guesswork</b><p>So trees and shade are often placed by habit, not where they reduce heat the most.</p></div>
+  </div>
+  <div class="foot"><span>SiteHeat</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Why now</div>
+  <h2>Heat has become a legal duty and a budget line.</h2>
+  <div class="grid3">
+    <div class="card"><b class="big"><em>1 July 2024</em></b><p>Federal Climate Adaptation Act (KAnG) in force: adaptation concepts for municipalities. Only 12 % of 1,062 surveyed municipalities had one (UBA).</p></div>
+    <div class="card"><b class="big"><em>€36–42 bn</em></b><p>Estimated economic damage of the 2026 heat summer (Greenpeace analysis cited in Bundestag Drucksache 21/8259).</p></div>
+    <div class="card"><b class="big"><em>2030</em></b><p>EU Nature Restoration Regulation: no net loss of urban green space and tree canopy compared with 2024.</p></div>
+  </div>
+  <div class="foot"><span>Sources: gesetze-im-internet.de/kang · umweltbundesamt.de · dserver.bundestag.de · environment.ec.europa.eu</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Solution</div>
+  <div class="grid2">
+    <div><h2>Draw a site. See how hot it feels. Fix it.</h2>
+      <ul><li>Felt temperature (UTCI) for every 1–2 m, every hour, on satellite imagery</li><li>Heat grade A–E and plain-language summary</li><li>Ranked hotspots with reasons and number of trees needed</li><li>Whole-summer exposure, hot days, tropical nights</li><li>Trees, shade sails, unsealing: effect in °C, instantly</li></ul></div>
+    <img class="shot" src="assets/hero.png" alt="SiteHeat felt-temperature map">
+  </div>
+  <div class="foot"><span>SiteHeat</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Technology</div>
+  <h2>Two engines, one workflow.</h2>
+  <table>
+    <tr><th></th><th>Screen</th><th>Precision</th></tr>
+    <tr><td>Coverage</td><td>Any site in Germany, on demand</td><td>Commissioned areas (pilot: Frankfurt)</td></tr>
+    <tr><td>Inputs</td><td>OpenStreetMap, hourly weather (Open-Meteo), soon Copernicus</td><td>LiDAR, cadastre, tree register, DWD</td></tr>
+    <tr><td>Physics</td><td>Sky view, hourly shadows, radiation budget, official UTCI</td><td>Full SOLWEIG (UMEP)</td></tr>
+    <tr><td>Speed / cost</td><td>~10 s, runs in the user's browser, near-zero cost</td><td>5 working days</td></tr>
+  </table>
+  <p style="margin-top:22px">Outputs: PDF · GeoPackage · Shapefile · GeoTIFF · layered DXF (EPSG:25832) · share links.</p>
+  <div class="foot"><span>SiteHeat</span><span>5</span></div>
+</section>
+
+<section class="slide dark">
+  <div class="kicker">Validation</div>
+  <h2>Fast engine, checked against 1 m SOLWEIG.</h2>
+  <div class="grid4">
+    <div class="card"><b class="big cool">0.86–0.88</b><p>Pearson r, radiant temperature, 3 Frankfurt squares</p></div>
+    <div class="card"><b class="big cool">92–93 %</b><p>agreement on sun vs shade</p></div>
+    <div class="card"><b class="big cool">3.5–4.1 K</b><p>mean absolute difference</p></div>
+    <div class="card"><b class="big cool">&lt; 10 s</b><p>from drawing to result</p></div>
+  </div>
+  <p style="margin-top:30px">Next: field measurements with a university partner in 2027 (globe thermometers, mobile transects).</p>
+  <div class="foot"><span>tests/validate_screen.js · METHOD.md</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Customers</div>
+  <h2>Who pays, and why.</h2>
+  <div class="grid4">
+    <div class="card"><b style="font-size:22px">Municipalities</b><p>Adaptation concepts, heat action plans, funding applications. 324 federally funded adaptation managers.</p></div>
+    <div class="card"><b style="font-size:22px">Planning offices</b><p>Competitions and design variants need proof of heat reduction.</p></div>
+    <div class="card"><b style="font-size:22px">Housing & care</b><p>Courtyards, playgrounds and entrances of nurseries and care homes.</p></div>
+    <div class="card"><b style="font-size:22px">Developers & ESG</b><p>Outdoor heat risk for permits, EU Taxonomy and reporting.</p></div>
+  </div>
+  <p style="margin-top:24px">Municipal purchases can be financed through federal and state adaptation programmes (e.g. DAS programme, climate adaptation in social institutions).</p>
+  <div class="foot"><span>SiteHeat</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Business model</div>
+  <h2>Free to try, paid to decide.</h2>
+  <div class="grid4">
+    <div class="card"><b style="font-size:20px">Free</b><b class="big">€0</b><p>Screen analyses, lead generation</p></div>
+    <div class="card"><b style="font-size:20px">Pro</b><b class="big">€39<small style="font-size:18px">/mo</small></b><p>GIS/CAD exports, projects, branded PDF</p></div>
+    <div class="card"><b style="font-size:20px">Municipality</b><b class="big">€2.4k+<small style="font-size:18px">/yr</small></b><p>City-wide maps, hotspot ranking, team</p></div>
+    <div class="card"><b style="font-size:20px">Precision</b><b class="big">€1.5k+</b><p>1 m SOLWEIG per site, design variants</p></div>
+  </div>
+  <p style="margin-top:24px">Plan: ~€41k revenue 2027 → ~€200k 2028 → ~€500k 2029 (assumptions, to be validated with pilots).</p>
+  <div class="foot"><span>SiteHeat</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Positioning</div>
+  <h2>Between expert software and nothing.</h2>
+  <table>
+    <tr><th>Option</th><th>Strength</th><th>Gap SiteHeat fills</th></tr>
+    <tr><td>ENVI-met / PALM-4U</td><td>Detailed physics incl. airflow</td><td>Hours instead of weeks; no expert needed for screening</td></tr>
+    <tr><td>UMEP / SOLWEIG in QGIS</td><td>Free, strong radiation physics</td><td>No data preparation; results anyone can read</td></tr>
+    <tr><td>City climate analysis maps</td><td>Official, city-wide</td><td>Daytime, people-centred, interactive, per square metre</td></tr>
+    <tr><td>Real-estate / 3D data platforms</td><td>Site data at scale</td><td>Heat as the core metric; partner rather than rival</td></tr>
+  </table>
+  <div class="foot"><span>SiteHeat</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2027 plan</div>
+  <h2>Milestones.</h2>
+  <div class="grid4">
+    <div class="card"><b style="font-size:22px">Q1</b><p>Public beta, 15 customer interviews, technical co-founder, university network (EXIST)</p></div>
+    <div class="card"><b style="font-size:22px">Q2</b><p>UG founded; 3 municipal + 3 office pilots; Copernicus tree cover & LST</p></div>
+    <div class="card"><b style="font-size:22px">Q3</b><p>Field validation; paid plans; city-wide maps</p></div>
+    <div class="card"><b style="font-size:22px">Q4</b><p>5 municipal licences; ESA BIC / push! / Distr@l; seed preparation</p></div>
+  </div>
+  <div class="foot"><span>SiteHeat</span><span>10</span></div>
+</section>
+
+<section class="slide dark">
+  <div class="kicker">Team & ask</div>
+  <div class="grid2">
+    <div><h2>Barış Parlatangiller</h2><p>Founder. Urban & regional planner and geospatial data engineer, 8+ years in Europe and the Middle East. Built the 1 m heat-stress simulation of Frankfurt's squares and the SiteHeat prototype.</p></div>
+    <div class="card"><b style="font-size:24px">We are looking for</b><ul style="margin-top:12px"><li>3 pilot municipalities and 3 planning offices</li><li>A technical co-founder (geoinformatics / web)</li><li>A university founder network (EXIST)</li><li>Early funding: push! Hessen, Distr@l, ESA BIC Hessen</li></ul></div>
+  </div>
+  <div class="foot"><span>siteheat · github.com/barisparlatangiller/siteheat</span><span>11</span></div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")]; let i = 0;
+  const fit = () => { const s = Math.min(innerWidth / 1280, innerHeight / 720) * 0.96; slides.forEach(x => x.style.transform = `scale(${s})`); };
+  const show = k => { i = Math.max(0, Math.min(slides.length - 1, k)); slides.forEach((x, j) => x.classList.toggle("on", j === i)); document.getElementById("nav").textContent = `${i + 1} / ${slides.length} · ← → · Ctrl+P = PDF`; location.hash = i + 1; };
+  addEventListener("keydown", e => { if (["ArrowRight", "PageDown", " "].includes(e.key)) show(i + 1); if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1); });
+  addEventListener("click", e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  addEventListener("resize", fit); fit(); show((+location.hash.slice(1) || 1) - 1);
+</script>
+</body>
+</html>
